@@ -3,47 +3,85 @@ schema_version: 1
 context:
   version: "21.1.3"
 
-package:
+recipe:
   name: approvaltests
   version: ${{ version }}
 
 source:
-  url: https://pypi.org/packages/source/a/approvaltests/approvaltests-${{ version }}.tar.gz
-  sha256: de01c64d87c835087ebe5c5ee93d8ac083c26e923e6916d0d0b1a69587ee0afc
+  url: https://github.com/approvals/ApprovalTests.Python/archive/v${{ version }}.tar.gz
+  sha256: d144dc519e08b1767ee09a47bb7d63fbd6ee9664d2fcf9dc4e9f8dc5042fed7c
 
 build:
   number: 0
   noarch: python
-  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
 
-requirements:
-  host:
-    - python ${{ python_min }}.*
-    - pip
-    - setuptools
-  run:
-    - python >=${{ python_min }}
-    # requirements.prod.required.txt
-    - pytest >=8.0.0
-    - empty-files >=0.0.3
-    - typing_extensions >=4.16.0
-    # requirements.prod.extras.txt
-    - pyperclip >=1.5.29
-    - beautifulsoup4 >=4.9.0
-    - allpairspy >=2.1.0
-    - testfixtures >=7.1.0,<12
-    - mock >=5.1.0
-    - psutil >=5.9.0
-    - approval-utilities ==${{ version }}
+outputs:
+  - package:
+      name: approval-utilities
 
-tests:
-  - python:
-      imports:
-        - approvaltests
-      pip_check: true
-      python_version:
-        - ${{ python_min }}.*
-        - "*"
+    build:
+      script:
+        - cp setup/setup.approval_utilities.py setup.py
+        - ${{ PYTHON }} -m pip install . -vv
+
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - setuptools >=69.0.0
+        - wheel
+        - pip
+      run:
+        - python >=${{ python_min }}
+        - typing_extensions >=4.12.0
+
+    tests:
+      - python:
+          imports:
+            - approval_utilities
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+
+    about:
+      summary: Utilities for your production code that work well with approvaltests
+
+  - package:
+      name: approvaltests
+
+    build:
+      script:
+        - cp setup/setup.approvaltests.py setup.py
+        - ${{ PYTHON }} -m pip install . -vv
+
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - setuptools
+      run:
+        - python >=${{ python_min }}
+        # requirements.prod.required.txt
+        - pytest >=8.0.0
+        - empty-files >=0.0.3
+        - typing_extensions >=4.16.0
+        # requirements.prod.extras.txt
+        - pyperclip >=1.5.29
+        - beautifulsoup4 >=4.9.0
+        - allpairspy >=2.1.0
+        - testfixtures >=7.1.0,<12
+        - mock >=5.1.0
+        - psutil >=5.9.0
+        - ${{ pin_subpackage('approval-utilities', exact=True) }}
+
+    tests:
+      - python:
+          imports:
+            - approvaltests
+          pip_check: true
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
 
 about:
   summary: Assertion/verification library to aid testing
