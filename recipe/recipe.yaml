@@ -1,7 +1,7 @@
 schema_version: 1
 
 context:
-  version: "21.1.1"
+  version: "21.1.2"
 
 package:
   name: approvaltests
@@ -9,7 +9,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/a/approvaltests/approvaltests-${{ version }}.tar.gz
-  sha256: 4337ea5145fabada05065c88a64878333802c2d6c7e9c767cedbefc91abca543
+  sha256: 73fbd27ca00b308bd13db67954713f4f630675bee2fef86f6ebbebddf751f45a
 
 build:
   number: 0
