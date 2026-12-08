@@ -1,7 +1,20 @@
-About approvaltests-feedstock
-=============================
+About approval-utilities-feedstock
+==================================
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/approvaltests-feedstock/blob/main/LICENSE.txt)
+
+
+About approval-utilities
+------------------------
+
+Home: https://github.com/approvals/ApprovalTests.Python
+
+Package license: Apache-2.0
+
+Summary: Utilities for your production code that work well with approvaltests
+
+About approvaltests
+-------------------
 
 Home: https://github.com/approvals/ApprovalTests.Python
 
@@ -28,12 +41,13 @@ Current release info
 
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-approval--utilities-green.svg)](https://anaconda.org/conda-forge/approval-utilities) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/approval-utilities.svg)](https://anaconda.org/conda-forge/approval-utilities) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/approval-utilities.svg)](https://anaconda.org/conda-forge/approval-utilities) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/approval-utilities.svg)](https://anaconda.org/conda-forge/approval-utilities) |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-approvaltests-green.svg)](https://anaconda.org/conda-forge/approvaltests) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/approvaltests.svg)](https://anaconda.org/conda-forge/approvaltests) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/approvaltests.svg)](https://anaconda.org/conda-forge/approvaltests) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/approvaltests.svg)](https://anaconda.org/conda-forge/approvaltests) |
 
-Installing approvaltests
-========================
+Installing approval-utilities
+=============================
 
-Installing `approvaltests` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
+Installing `approval-utilities` from the `conda-forge` channel can be achieved by adding `conda-forge` to your channels with:
 
 ```
 conda config --add channels conda-forge
@@ -47,7 +61,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install approvaltests
+conda install approval-utilities approvaltests
 ```
 
 </details>
@@ -56,7 +70,7 @@ conda install approvaltests
 <summary>With mamba</summary>
 
 ```
-mamba install approvaltests
+mamba install approval-utilities approvaltests
 ```
 
 </details>
@@ -66,9 +80,9 @@ mamba install approvaltests
 
 ```
 # for adding to your local project
-pixi add approvaltests
+pixi add approval-utilities approvaltests
 # for installing globally
-pixi global install approvaltests
+pixi global install approval-utilities approvaltests
 ```
 
 </details>
@@ -76,13 +90,13 @@ pixi global install approvaltests
 Search package versions
 -----------------------
 
-It is possible to list all of the versions of `approvaltests` available on your platform:
+It is possible to list all of the versions of `approval-utilities` available on your platform:
 
 <details>
 <summary>With conda</summary>
 
 ```
-conda search approvaltests --channel conda-forge
+conda search approval-utilities --channel conda-forge
 ```
 
 </details>
@@ -91,7 +105,7 @@ conda search approvaltests --channel conda-forge
 <summary>With mamba</summary>
 
 ```
-mamba search approvaltests --channel conda-forge
+mamba search approval-utilities --channel conda-forge
 ```
 
 </details>
@@ -100,7 +114,7 @@ mamba search approvaltests --channel conda-forge
 <summary>With pixi</summary>
 
 ```
-pixi search approvaltests --channel conda-forge
+pixi search approval-utilities --channel conda-forge
 ```
 
 </details>
@@ -110,13 +124,13 @@ pixi search approvaltests --channel conda-forge
 
 ```
 # Search all versions available on your platform:
-mamba repoquery search approvaltests --channel conda-forge
+mamba repoquery search approval-utilities --channel conda-forge
 
-# List packages depending on `approvaltests`:
-mamba repoquery whoneeds approvaltests --channel conda-forge
+# List packages depending on `approval-utilities`:
+mamba repoquery whoneeds approval-utilities --channel conda-forge
 
-# List dependencies of `approvaltests`:
-mamba repoquery depends approvaltests --channel conda-forge
+# List dependencies of `approval-utilities`:
+mamba repoquery depends approval-utilities --channel conda-forge
 ```
 
 </details>
@@ -162,17 +176,17 @@ Terminology
                   produce the finished article (built conda distributions)
 
 
-Updating approvaltests-feedstock
-================================
+Updating approval-utilities-feedstock
+=====================================
 
-If you would like to improve the approvaltests recipe or build a new
+If you would like to improve the approval-utilities recipe or build a new
 package version, please fork this repository and submit a PR. Upon submission,
 your changes will be run on the appropriate platforms to give the reviewer an
 opportunity to confirm that the changes result in a successful build. Once
 merged, the recipe will be re-built and uploaded automatically to the
 `conda-forge` channel, whereupon the built conda packages will be available for
 everybody to install and use from the `conda-forge` channel.
-Note that all branches in the conda-forge/approvaltests-feedstock are
+Note that all branches in the conda-forge/approval-utilities-feedstock are
 immediately built and any created packages are uploaded, so PRs should be based
 on branches in forks, and branches in the main repository should only be used to
 build distinct package versions.
